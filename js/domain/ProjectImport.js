@@ -68,6 +68,11 @@ export class ProjectImport {
     return { projectName: this.project().name, total, added: added.map((c) => c.name), existing: total - added.length };
   }
 
+  describe(inventory) {
+    const s = this.summary(inventory);
+    return `${s.projectName}: ${s.total} parts — ${s.added.length} new (${s.added.join(', ') || 'none'}), ${s.existing} already in inventory.`;
+  }
+
   applyTo(inventory) {
     const project = this.project();
     if (inventory.hasProject(project.id)) throw new Error(`Project "${project.id}" already exists`);

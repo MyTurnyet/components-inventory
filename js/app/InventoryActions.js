@@ -1,12 +1,14 @@
-import { ProjectImport } from '../domain/ProjectImport.js';
+import { ImportParser } from '../domain/ImportParser.js';
 
 export class InventoryActions {
   #app;
   #dialogs;
   #toast;
   #confirmer;
+  #parser;
 
-  constructor(app, dialogs, toast, confirmer) {
+  constructor(app, dialogs, toast, confirmer, parser = new ImportParser()) {
+    this.#parser = parser;
     this.#app = app;
     this.#dialogs = dialogs;
     this.#toast = toast;
@@ -44,7 +46,7 @@ export class InventoryActions {
   }
 
   importProject() {
-    this.#dialogs.import.open(this.#app.inventory, (text) => this.#app.apply((inv) => new ProjectImport(text).applyTo(inv)));
+    this.#dialogs.import.open(this.#app.inventory, (text) => this.#app.apply((inv) => this.#parser.parse(text).applyTo(inv)));
   }
 
   build(projectId) {

@@ -1,12 +1,14 @@
-import { ProjectImport } from '../domain/ProjectImport.js';
+import { ImportParser } from '../domain/ImportParser.js';
 
 export class ImportDialog {
   #h;
   #clipboard;
+  #parser;
 
-  constructor(html, clipboard) {
+  constructor(html, clipboard, parser = new ImportParser()) {
     this.#h = html;
     this.#clipboard = clipboard;
+    this.#parser = parser;
   }
 
   open(inventory, onImport) {
@@ -21,7 +23,7 @@ export class ImportDialog {
 
   #intro(inventory) {
     const copy = this.#h.el('button', { type: 'button', onClick: () => this.#clipboard.writeText(inventory.partList()) }, 'Copy my part IDs');
-    return this.#h.el('div', {}, this.#h.el('h2', {}, 'Import project'), this.#h.el('p', { className: 'muted' }, 'Paste JSON in the format described in IMPORT_FORMAT.md. Parts you already have are matched by id; new parts are added with quantity 0.'), copy);
+    return this.#h.el('div', {}, this.#h.el('h2', {}, 'Import project'), this.#h.el('p', { className: 'muted' }, 'Paste JSON in the format described in IMPORT_FORMAT.md. Parts you already have are matched by id and keep their stock. Accepts one project or a full inventory with several projects.'), copy);
   }
 
   #footer(submit) {
@@ -31,8 +33,7 @@ export class ImportDialog {
 
   #preview(inventory, text, preview, submit) {
     try {
-      const s = new ProjectImport(text).summary(inventory);
-      preview.textContent = `${s.projectName}: ${s.total} parts — ${s.added.length} new (${s.added.join(', ') || 'none'}), ${s.existing} already in inventory.`;
+      preview.textContent = this.#parser.parse(text).describe(inventory);
       this.#state(preview, submit, false);
     } catch (error) {
       preview.textContent = text.trim() ? error.message : '';

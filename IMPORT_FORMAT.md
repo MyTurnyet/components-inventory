@@ -81,8 +81,23 @@ A complete working example is in [`examples/example-project.json`](examples/exam
 - Put units in `value` with the Ω / µ symbols (`4.7kΩ`, `100µF`), and keep the same value format across
   parts so they sort and search well.
 - **Do not invent purchase links.** Include a `links` entry only if the BOM supplies the URL.
-- Do not put stock counts anywhere. `quantity` is always "needed by this project".
+- Do not put stock counts anywhere. In the single-project format `quantity` is always "needed by this project".
+- Use the single-project format (`project` + `parts`) unless asked for several projects.
 - Whole numbers only for quantities.
+
+## Several projects at once (full inventory shape)
+
+The importer also accepts the same shape as `data/inventory.json`, with top-level `components` and
+`projects`. Use it when a BOM covers several related boards. Differences from the single-project format:
+
+- `components[].quantity` is **your stock** (use `0` unless the BOM says what you own), and
+  `components[].lowThreshold` is the low-stock warning level.
+- Each project lists `parts: [{ "componentId": "...", "quantity": N }]`, where `quantity` is how many
+  that project needs. Every `componentId` must exist in `components`.
+- Parts already in your inventory keep their stock. Only new parts are added.
+- Nothing is imported if any project id already exists.
+
+If the single-project format would do, prefer it. It's harder to get wrong.
 
 ## What the import does
 
