@@ -33,12 +33,30 @@ export class InventoryActions {
   }
 
   addComponent() {
-    this.#dialogs.component.open(this.#app.inventory, null, (c) => this.#app.apply((inv) => inv.withComponent(c)));
+    this.#dialogs.component.open(this.#app.inventory, null, (c, usages) => this.#saveComponent(c, usages));
   }
 
   edit(id) {
     const existing = this.#app.inventory.component(id);
-    this.#dialogs.component.open(this.#app.inventory, existing, (c) => this.#app.apply((inv) => inv.withComponent(c)));
+    this.#dialogs.component.open(this.#app.inventory, existing, (c, usages) => this.#saveComponent(c, usages));
+  }
+
+  #saveComponent(component, usages) {
+    return this.#app.apply((inv) => inv.withComponent(component).withUsage(component.id, usages));
+  }
+
+  merge(id) {
+    const inventory = this.#app.inventory;
+    this.#dialogs.merge.open(inventory, inventory.component(id), (intoId) => this.#app.apply((inv) => inv.merged(id, intoId)));
+  }
+
+  addProject() {
+    this.#dialogs.project.open(this.#app.inventory, null, (p) => this.#app.apply((inv) => inv.withProject(p)));
+  }
+
+  editProject(id) {
+    const existing = this.#app.inventory.project(id);
+    this.#dialogs.project.open(this.#app.inventory, existing, (p) => this.#app.apply((inv) => inv.withProject(p)));
   }
 
   remove(id) {

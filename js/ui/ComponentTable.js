@@ -56,7 +56,7 @@ export class ComponentTable {
 
   #controls(c) {
     if (!this.#app.editable) return null;
-    return this.#h.el('span', { className: 'row-actions' }, this.#button('Edit', () => this.#actions.edit(c.id)), this.#button('Delete', () => this.#actions.remove(c.id)));
+    return this.#h.el('span', { className: 'row-actions' }, this.#button('Edit', () => this.#actions.edit(c.id)), this.#button('Merge', () => this.#actions.merge(c.id)), this.#button('Delete', () => this.#actions.remove(c.id)));
   }
 
   #button(label, onClick) {

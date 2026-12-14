@@ -76,3 +76,60 @@ test('rejects duplicate component ids', () => {
 test('produces a part list for pasting into a prompt', () => {
   assert.match(parts.inventory().partList(), /^res-10k \| 10k resistor \| Resistor \| 10kΩ\nled-red \| Red LED \| LED$/);
 });
+
+const withSecondProject = () => {
+  const widget = new Project({ id: 'widget', name: 'Widget', parts: [{ componentId: 'res-10k', quantity: 4 }] });
+  return parts.inventory().withProject(widget);
+};
+
+test('a project can add, update and drop a part', () => {
+  const project = parts.blink().withPart('res-10k', 5).withoutPart('led-red');
+  assert.equal(project.quantityOf('res-10k'), 5);
+  assert.equal(project.uses('led-red'), false);
+  assert.equal(parts.blink().quantityOf('res-10k'), 2);
+});
+
+test('one part can be attached to several projects with their own quantities', () => {
+  assert.deepEqual(withSecondProject().projectsUsing('res-10k').map((p) => p.id), ['blink', 'widget']);
+});
+
+test('setting usage adds, updates and removes a part across projects', () => {
+  const next = withSecondProject().withUsage('res-10k', [{ projectId: 'widget', quantity: 9 }]);
+  assert.equal(next.project('blink').uses('res-10k'), false);
+  assert.equal(next.project('widget').quantityOf('res-10k'), 9);
+  assert.equal(next.project('blink').uses('led-red'), true);
+});
+
+test('setting usage ignores unknown projects', () => {
+  const next = parts.inventory().withUsage('led-red', [{ projectId: 'ghost', quantity: 1 }]);
+  assert.equal(next.projectsUsing('led-red').length, 0);
+});
+
+test('merging adds stock, re-points projects and removes the duplicate', () => {
+  const dupe = parts.resistor({ id: 'res-10k-dup', name: '10k (dup)', quantity: 7 });
+  const widget = new Project({ id: 'widget', name: 'Widget', parts: [{ componentId: 'res-10k-dup', quantity: 4 }] });
+  const merged = parts.inventory().withComponent(dupe).withProject(widget).merged('res-10k-dup', 'res-10k');
+  assert.equal(merged.has('res-10k-dup'), false);
+  assert.equal(merged.component('res-10k').quantity, 107);
+  assert.equal(merged.project('widget').quantityOf('res-10k'), 4);
+});
+
+test('merging sums quantities when a project used both parts', () => {
+  const dupe = parts.resistor({ id: 'dup', name: 'dup', quantity: 0 });
+  const both = new Project({ id: 'p', name: 'P', parts: [{ componentId: 'dup', quantity: 3 }, { componentId: 'res-10k', quantity: 2 }] });
+  const merged = parts.inventory().withComponent(dupe).withProject(both).merged('dup', 'res-10k');
+  assert.deepEqual(merged.project('p').parts.map((x) => [x.componentId, x.quantity]), [['res-10k', 5]]);
+});
+
+test('merging keeps the links of both parts without repeats', () => {
+  const link = { label: 'Shop', url: 'https://shop.example/a' };
+  const other = { label: 'Other', url: 'https://shop.example/b' };
+  const keep = parts.resistor({ links: [link] });
+  const dupe = parts.resistor({ id: 'dup', name: 'dup', links: [link, other] });
+  const merged = new Inventory([keep, dupe]).merged('dup', 'res-10k');
+  assert.deepEqual(merged.component('res-10k').links.map((l) => l.url), [link.url, other.url]);
+});
+
+test('refuses to merge a part into itself', () => {
+  assert.throws(() => parts.inventory().merged('led-red', 'led-red'), /different part/);
+});

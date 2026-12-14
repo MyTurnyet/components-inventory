@@ -24,4 +24,26 @@ export class Project {
   uses(componentId) {
     return this.parts.some((part) => part.componentId === componentId);
   }
+
+  quantityOf(componentId) {
+    return this.parts.find((part) => part.componentId === componentId)?.quantity ?? 0;
+  }
+
+  with(changes) {
+    return new Project({ ...this, ...changes });
+  }
+
+  withPart(componentId, quantity) {
+    const part = { componentId, quantity };
+    const parts = this.uses(componentId) ? this.#replaced(part) : [...this.parts, part];
+    return this.with({ parts });
+  }
+
+  #replaced(part) {
+    return this.parts.map((existing) => (existing.componentId === part.componentId ? part : existing));
+  }
+
+  withoutPart(componentId) {
+    return this.with({ parts: this.parts.filter((part) => part.componentId !== componentId) });
+  }
 }

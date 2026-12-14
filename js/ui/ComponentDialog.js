@@ -31,7 +31,14 @@ export class ComponentDialog {
       this.#typeField(inventory, c),
       this.#text('Value / specs', 'value', c.value, { placeholder: 'e.g. 10kΩ, 100µF 25V' }),
       ...this.#stockFields(c),
+      ...this.#detailFields(inventory, c),
+    ];
+  }
+
+  #detailFields(inventory, c) {
+    return [
       this.#area('Notes', 'notes', c.notes ?? ''),
+      this.#usageField(inventory, c),
       this.#area('Buy links (one per line: Label | https://…)', 'links', this.#linkText.format(c.links ?? [])),
     ];
   }
@@ -42,6 +49,25 @@ export class ComponentDialog {
       this.#text('Low at or below', 'lowThreshold', c.lowThreshold ?? 0, { type: 'number', min: 0 }),
       this.#text('Location', 'location', c.location, { placeholder: 'e.g. Drawer 3' }),
     ];
+  }
+
+  #usageField(inventory, c) {
+    if (!inventory.projects.length) return null;
+    const rows = inventory.projects.map((project) => this.#usageRow(project, c));
+    return this.#h.el('fieldset', { className: 'usage' }, this.#h.el('legend', {}, 'Used in projects (quantity each needs)'), rows);
+  }
+
+  #usageRow(project, c) {
+    const needed = project.quantityOf(c.id);
+    const check = this.#h.el('input', { type: 'checkbox', name: `use:${project.id}`, checked: needed > 0 });
+    const qty = this.#h.el('input', { type: 'number', min: 1, name: `qty:${project.id}`, value: needed || 1, className: 'qty-input', 'aria-label': `${project.name} quantity` });
+    return this.#h.el('label', { className: 'usage-row' }, check, this.#h.el('span', {}, project.name), qty);
+  }
+
+  #usages(form, inventory) {
+    const data = new FormData(form);
+    const chosen = inventory.projects.filter((project) => data.has(`use:${project.id}`));
+    return chosen.map((project) => ({ projectId: project.id, quantity: Number(data.get(`qty:${project.id}`)) }));
   }
 
   #text(label, name, value, extra = {}) {
@@ -70,7 +96,7 @@ export class ComponentDialog {
   async #submit(event, ctx) {
     event.preventDefault();
     try {
-      await ctx.onSave(this.#read(ctx));
+      await ctx.onSave(this.#read(ctx), this.#usages(ctx.form, ctx.inventory));
       ctx.dialog.close();
     } catch (error) {
       ctx.form.querySelector('.error').textContent = error.message;

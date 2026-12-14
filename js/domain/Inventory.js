@@ -87,7 +87,7 @@ export class Inventory {
 
   withoutComponent(id) {
     const users = this.projectsUsing(id);
-    if (users.length) throw new Error(`${id} is used by: ${users.map((p) => p.name).join(', ')}`);
+    if (users.length) throw new Error(`${id} is used by: ${users.map((p) => p.name).join(', ')}. Remove it from those projects first.`);
     return new Inventory(this.components.filter((c) => c.id !== id), this.projects);
   }
 
@@ -108,5 +108,34 @@ export class Inventory {
     const short = requirements.filter((requirement) => !requirement.isMet());
     if (short.length) throw new Error(`Not enough: ${short.map((r) => r.component.name).join(', ')}`);
     return requirements.reduce((inventory, r) => inventory.adjusted(r.component.id, -r.needed), this);
+  }
+
+  withUsage(componentId, usages) {
+    const wanted = new Map(usages.map((usage) => [usage.projectId, usage.quantity]));
+    return new Inventory(this.components, this.projects.map((p) => this.#usageIn(p, componentId, wanted)));
+  }
+
+  #usageIn(project, componentId, wanted) {
+    if (!wanted.has(project.id)) return project.withoutPart(componentId);
+    return project.withPart(componentId, wanted.get(project.id));
+  }
+
+  merged(fromId, intoId) {
+    if (fromId === intoId) throw new Error('Choose a different part to merge into');
+    const combined = this.#combined(this.component(fromId), this.component(intoId));
+    const projects = this.projects.map((project) => this.#remapped(project, fromId, intoId));
+    const kept = this.components.filter((component) => component.id !== fromId);
+    return new Inventory(kept.map((c) => (c.id === intoId ? combined : c)), projects);
+  }
+
+  #combined(from, into) {
+    const extra = from.links.filter((link) => !into.links.some((known) => known.url === link.url));
+    return into.with({ quantity: into.quantity + from.quantity, links: [...into.links, ...extra] });
+  }
+
+  #remapped(project, fromId, intoId) {
+    if (!project.uses(fromId)) return project;
+    const quantity = project.quantityOf(fromId) + project.quantityOf(intoId);
+    return project.withoutPart(fromId).withPart(intoId, quantity);
   }
 }
