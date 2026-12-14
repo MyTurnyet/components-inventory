@@ -56,17 +56,6 @@
       "links": []
     },
     {
-      "id": "header-female-254",
-      "name": "Female header strip 15-pin",
-      "type": "Connector",
-      "value": "2.54mm pitch",
-      "quantity": 4,
-      "lowThreshold": 3,
-      "location": "",
-      "notes": "Sockets for the ESP32",
-      "links": []
-    },
-    {
       "id": "resistor-10k",
       "name": "10k resistor",
       "type": "Resistor",
@@ -104,7 +93,7 @@
       "name": "470uF electrolytic capacitor",
       "type": "Capacitor",
       "value": "470µF ≥25V",
-      "quantity": 20,
+      "quantity": 40,
       "lowThreshold": 10,
       "location": "",
       "notes": "10mm dia x 12.5mm, 5.08mm lead spacing. 12V rail bulk cap, one per TB6612. Watch polarity.",
@@ -281,7 +270,7 @@
       "type": "IC Socket",
       "value": "DIP-8, 2.54 mm",
       "quantity": 0,
-      "lowThreshold": 2,
+      "lowThreshold": 1,
       "location": "",
       "notes": "For the 6N137.",
       "links": []
@@ -364,45 +353,23 @@
       "links": []
     },
     {
-      "id": "capacitor-470uf-electrolytic",
-      "name": "470uF electrolytic capacitor",
-      "type": "Capacitor",
-      "value": "470µF 10V+ electrolytic",
-      "quantity": 20,
-      "lowThreshold": 10,
-      "location": "",
-      "notes": "",
-      "links": []
-    },
-    {
       "id": "led-green",
-      "name": "Green LED",
+      "name": "Green LED - 5mm",
       "type": "LED",
       "value": "Green, through-hole",
-      "quantity": 0,
-      "lowThreshold": 0,
+      "quantity": 24,
+      "lowThreshold": 4,
       "location": "",
       "notes": "",
       "links": []
     },
     {
       "id": "led-yellow",
-      "name": "Yellow LED",
+      "name": "Yellow LED - 5mm",
       "type": "LED",
       "value": "Yellow, through-hole",
-      "quantity": 0,
-      "lowThreshold": 0,
-      "location": "",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "led-red",
-      "name": "Red LED",
-      "type": "LED",
-      "value": "Red, through-hole",
-      "quantity": 0,
-      "lowThreshold": 0,
+      "quantity": 24,
+      "lowThreshold": 10,
       "location": "",
       "notes": "",
       "links": []
@@ -412,21 +379,10 @@
       "name": "500mA resettable fuse",
       "type": "Fuse",
       "value": "PTC, ~500mA hold, through-hole",
-      "quantity": 0,
-      "lowThreshold": 0,
+      "quantity": 7,
+      "lowThreshold": 4,
       "location": "",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "terminal-screw-2pos",
-      "name": "2-position screw terminal",
-      "type": "Connector",
-      "value": "2-pos screw terminal",
-      "quantity": 0,
-      "lowThreshold": 0,
-      "location": "",
-      "notes": "",
+      "notes": "T500M AL 250v",
       "links": []
     },
     {
@@ -434,7 +390,7 @@
       "name": "RJ12 breakout board",
       "type": "Connector",
       "value": "RJ12 6P6C female, 6-pin 0.1\" header",
-      "quantity": 0,
+      "quantity": 2,
       "lowThreshold": 0,
       "location": "",
       "notes": "Breadboard guide suggested Winford PBC6P6C.",
@@ -445,7 +401,7 @@
       "name": "6-pin male header",
       "type": "Connector",
       "value": "1x6, 2.54 mm",
-      "quantity": 0,
+      "quantity": 1,
       "lowThreshold": 0,
       "location": "",
       "notes": "",
@@ -456,7 +412,7 @@
       "name": "2-pin male header",
       "type": "Connector",
       "value": "1x2, 2.54 mm",
-      "quantity": 0,
+      "quantity": 1,
       "lowThreshold": 0,
       "location": "",
       "notes": "",
@@ -467,7 +423,7 @@
       "name": "Jumper shunt",
       "type": "Connector",
       "value": "2.54 mm shunt",
-      "quantity": 0,
+      "quantity": 1,
       "lowThreshold": 0,
       "location": "",
       "notes": "",
@@ -478,7 +434,7 @@
       "name": "15-pin female header",
       "type": "Connector",
       "value": "1x15, 2.54 mm",
-      "quantity": 0,
+      "quantity": 4,
       "lowThreshold": 0,
       "location": "",
       "notes": "Socket for the ESP32 DevKit; rows 25.4 mm apart.",
@@ -489,7 +445,7 @@
       "name": "Perfboard 18x24",
       "type": "Prototyping",
       "value": "18 columns x 24 rows",
-      "quantity": 0,
+      "quantity": 1,
       "lowThreshold": 0,
       "location": "",
       "notes": "",
@@ -500,7 +456,7 @@
       "name": "6-wire link cable",
       "type": "Cable",
       "value": "6 conductor, straight through",
-      "quantity": 0,
+      "quantity": 1,
       "lowThreshold": 0,
       "location": "",
       "notes": "",
@@ -508,7 +464,7 @@
     },
     {
       "id": "female-header-strip-8-pin",
-      "name": "Female header strip 8-pin",
+      "name": "8-pin female header",
       "type": "Connector",
       "value": "2.54mm pitch",
       "quantity": 4,
@@ -598,6 +554,10 @@
         {
           "componentId": "idc10-header",
           "quantity": 1
+        },
+        {
+          "componentId": "female-header-strip-8-pin",
+          "quantity": 2
         }
       ]
     },
@@ -666,10 +626,6 @@
           "quantity": 1
         },
         {
-          "componentId": "capacitor-470uf-electrolytic",
-          "quantity": 1
-        },
-        {
           "componentId": "led-green",
           "quantity": 1
         },
@@ -678,15 +634,7 @@
           "quantity": 1
         },
         {
-          "componentId": "led-red",
-          "quantity": 1
-        },
-        {
           "componentId": "fuse-ptc-500ma",
-          "quantity": 1
-        },
-        {
-          "componentId": "terminal-screw-2pos",
           "quantity": 1
         },
         {
@@ -719,6 +667,18 @@
         },
         {
           "componentId": "cable-6wire",
+          "quantity": 1
+        },
+        {
+          "componentId": "cap-470uf",
+          "quantity": 1
+        },
+        {
+          "componentId": "led-red-5mm",
+          "quantity": 1
+        },
+        {
+          "componentId": "terminal-2p-508",
           "quantity": 1
         }
       ]
