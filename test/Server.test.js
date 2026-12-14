@@ -56,6 +56,7 @@ test('serves public static files and hides everything else', async () => {
   assert.equal((await fetch(`${base}/secret.txt`)).status, 404);
   assert.equal((await fetch(`${base}/data/../secret.txt`)).status, 404);
   assert.equal((await fetch(`${base}/%2e%2e/secret.txt`)).status, 404);
+  assert.equal((await fetch(`${base}/js/../secret.txt`)).status, 404);
 });
 
 test('the chooser prefers the API and falls back to the read-only file', async () => {

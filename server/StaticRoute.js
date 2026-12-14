@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -8,7 +8,7 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
 };
-const PUBLIC = /^\/(index\.html|css\/|js\/|data\/|examples\/)/;
+const PUBLIC = /^(index\.html|css\/|js\/|data\/|examples\/)/;
 
 export class StaticRoute {
   #root;
@@ -33,7 +33,12 @@ export class StaticRoute {
   #locate(url) {
     const path = decodeURIComponent(new URL(url, 'http://local').pathname);
     const full = resolve(join(this.#root, path === '/' ? '/index.html' : path));
-    return full.startsWith(this.#root + sep) && PUBLIC.test(full.slice(this.#root.length)) ? full : null;
+    return this.#isPublic(full) ? full : null;
+  }
+
+  #isPublic(full) {
+    const inside = relative(this.#root, full).split(sep).join('/');
+    return PUBLIC.test(inside);
   }
 
   #send(response, file, content) {
