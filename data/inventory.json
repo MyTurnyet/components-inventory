@@ -1,1 +1,727 @@
-{ "components": [], "projects": [] }
+{
+  "components": [
+    {
+      "id": "esp32-devkit-30pin",
+      "name": "ESP32-WROOM-32 dev board",
+      "type": "Microcontroller",
+      "value": "ELEGOO 30-pin, CP2102, USB-C",
+      "quantity": 3,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "25.4 mm row spacing. Onboard blue LED shares GPIO 2 with the TB6612 STBY net, so never blink it.",
+      "links": []
+    },
+    {
+      "id": "tb6612-module",
+      "name": "TB6612FNG dual H-bridge breakout",
+      "type": "Motor Driver",
+      "value": "VM max 15V",
+      "quantity": 1,
+      "lowThreshold": 1,
+      "location": "",
+      "notes": "Headers ship loose. A damaged module can load its control input (2.25V seen on GPIO 13). Swap it if a Tortoise only half-throws. Don't hot-plug Tortoises.",
+      "links": []
+    },
+    {
+      "id": "mosfet-2n7000",
+      "name": "2N7000 N-channel MOSFET",
+      "type": "Transistor",
+      "value": "TO-92, 60V 200mA",
+      "quantity": 75,
+      "lowThreshold": 10,
+      "location": "",
+      "notes": "Q1/Q2 inverter on MTC-2 child board. Do not substitute 2N3904.",
+      "links": []
+    },
+    {
+      "id": "ic-74hc04",
+      "name": "SN74HC04N hex inverter",
+      "type": "Logic IC",
+      "value": "DIP-14, 3.3V operation",
+      "quantity": 4,
+      "lowThreshold": 1,
+      "location": "",
+      "notes": "Ordered for the original single-board design. Ground unused inputs.",
+      "links": []
+    },
+    {
+      "id": "socket-dip14",
+      "name": "DIP-14 IC socket",
+      "type": "Socket",
+      "value": "0.3in wide body",
+      "quantity": 6,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "From the DIP socket assortment.",
+      "links": []
+    },
+    {
+      "id": "header-female-254",
+      "name": "Female header strip 15-pin",
+      "type": "Connector",
+      "value": "2.54mm pitch",
+      "quantity": 4,
+      "lowThreshold": 3,
+      "location": "",
+      "notes": "Sockets for the ESP32",
+      "links": []
+    },
+    {
+      "id": "resistor-10k",
+      "name": "10k resistor",
+      "type": "Resistor",
+      "value": "10kΩ 1/4W",
+      "quantity": 101,
+      "lowThreshold": 20,
+      "location": "",
+      "notes": "Feedback pull-ups, STBY pull-down, MOSFET inverter pull-ups.",
+      "links": []
+    },
+    {
+      "id": "resistor-330",
+      "name": "330 ohm resistor",
+      "type": "Resistor",
+      "value": "330Ω 1/4W",
+      "quantity": 25,
+      "lowThreshold": 10,
+      "location": "",
+      "notes": "Status LED series resistor (~4mA at 3.3V).",
+      "links": []
+    },
+    {
+      "id": "cap-100nf",
+      "name": "100nF ceramic capacitor",
+      "type": "Capacitor",
+      "value": "100nF",
+      "quantity": 54,
+      "lowThreshold": 10,
+      "location": "",
+      "notes": "Decoupling, one per IC/module across the supply pins.",
+      "links": []
+    },
+    {
+      "id": "cap-470uf",
+      "name": "470uF electrolytic capacitor",
+      "type": "Capacitor",
+      "value": "470µF ≥25V",
+      "quantity": 20,
+      "lowThreshold": 10,
+      "location": "",
+      "notes": "10mm dia x 12.5mm, 5.08mm lead spacing. 12V rail bulk cap, one per TB6612. Watch polarity.",
+      "links": []
+    },
+    {
+      "id": "led-red-5mm",
+      "name": "Red LED 5mm",
+      "type": "LED",
+      "value": "5mm red, Vf ~2.0V",
+      "quantity": 30,
+      "lowThreshold": 5,
+      "location": "",
+      "notes": "Status LED on GPIO 23.",
+      "links": []
+    },
+    {
+      "id": "terminal-2p-508",
+      "name": "2-pole screw terminal",
+      "type": "Connector",
+      "value": "5.08mm pitch, horizontal entry",
+      "quantity": 30,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "12V IN and 5V IN power terminals.",
+      "links": []
+    },
+    {
+      "id": "rj12-jack-ra",
+      "name": "RJ12 6P6C right-angle PCB jack",
+      "type": "Connector",
+      "value": "6P6C, right-angle",
+      "quantity": 2,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Tortoise channel connector. Pins 2=COM 3=M1 4=M8 5=FB.",
+      "links": []
+    },
+    {
+      "id": "rj12-plug",
+      "name": "RJ12 6P6C crimp plug",
+      "type": "Connector",
+      "value": "6P6C, flat cable",
+      "quantity": 4,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "Flat-cable (silver satin) style. Not interchangeable with round-cable plugs.",
+      "links": []
+    },
+    {
+      "id": "cable-6c-flat",
+      "name": "6-conductor flat modular cable",
+      "type": "Wire",
+      "value": "6-conductor silver satin, reel",
+      "quantity": 1,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Cut to length per Tortoise harness. Check the reel's color order.",
+      "links": []
+    },
+    {
+      "id": "idc10-header",
+      "name": "10-pin IDC box header",
+      "type": "Connector",
+      "value": "2x5, 2.54mm",
+      "quantity": 35,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "Main board to MTC-2 child board ribbon.",
+      "links": []
+    },
+    {
+      "id": "idc10-cable",
+      "name": "10-conductor IDC ribbon cable",
+      "type": "Wire",
+      "value": "10-way, 1.27mm pitch ribbon with IDC sockets",
+      "quantity": 1,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Carries three ground conductors.",
+      "links": []
+    },
+    {
+      "id": "fuse-1a",
+      "name": "1A Fuse Holder",
+      "type": "Socket",
+      "value": "1A",
+      "quantity": 18,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "12V input protection.",
+      "links": []
+    },
+    {
+      "id": "diode-1n5822",
+      "name": "1N5822 Schottky diode",
+      "type": "Diode",
+      "value": "3A 40V, DO-201AD",
+      "quantity": 28,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "12V input reverse-polarity protection.",
+      "links": []
+    },
+    {
+      "id": "buck-lm2596",
+      "name": "LM2596 adjustable buck converter",
+      "type": "Power Module",
+      "value": "12V to 5V",
+      "quantity": 2,
+      "lowThreshold": 1,
+      "location": "",
+      "notes": "Mounted off-board. Set to 5V and verify before connecting anything.",
+      "links": []
+    },
+    {
+      "id": "psu-12v-2a",
+      "name": "12V 2A DC power supply",
+      "type": "Power Supply",
+      "value": "12V 2A",
+      "quantity": 1,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Accessory bus supply. One node draws ~400mA.",
+      "links": []
+    },
+    {
+      "id": "standoff-m3-nylon",
+      "name": "M3 nylon standoff",
+      "type": "Hardware",
+      "value": "M3, 6-10mm",
+      "quantity": 30,
+      "lowThreshold": 8,
+      "location": "",
+      "notes": "Nylon keeps the board isolated from the benchwork.",
+      "links": []
+    },
+    {
+      "id": "tortoise-edge-connector",
+      "name": "Tortoise edge connector, screw-terminal",
+      "type": "Connector",
+      "value": "Card-edge, screw terminal",
+      "quantity": 4,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "White (pre-2020) and green (post-2020) Tortoise boards need different connectors.",
+      "links": []
+    },
+    {
+      "id": "tortoise",
+      "name": "Circuitron Tortoise switch machine",
+      "type": "Switch Machine",
+      "value": "Stall motor, ~15mA",
+      "quantity": 10,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "Motor on pins 1 and 8. Feedback: pin 5 common, pin 6 throw.",
+      "links": []
+    },
+    {
+      "id": "optocoupler-6n137",
+      "name": "6N137 optocoupler",
+      "type": "Optocoupler",
+      "value": "6N137 high-speed, DIP-8",
+      "quantity": 6,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "Must be the fast 6N137; a 4N25/PC817 is too slow for 16.6 kbps. Digi-Key 751-1262-5-ND (Vishay); onsemi and Lite-On versions are interchangeable.",
+      "links": []
+    },
+    {
+      "id": "socket-dip8",
+      "name": "DIP-8 IC socket",
+      "type": "IC Socket",
+      "value": "DIP-8, 2.54 mm",
+      "quantity": 0,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "For the 6N137.",
+      "links": []
+    },
+    {
+      "id": "transistor-2n3904",
+      "name": "2N3904 NPN transistor",
+      "type": "Transistor",
+      "value": "2N3904 NPN, TO-92",
+      "quantity": 14,
+      "lowThreshold": 2,
+      "location": "",
+      "notes": "Check the E-B-C pinout against the datasheet for the brand you buy.",
+      "links": []
+    },
+    {
+      "id": "resistor-470",
+      "name": "470 ohm resistor",
+      "type": "Resistor",
+      "value": "470Ω 1/4W",
+      "quantity": 25,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "resistor-680",
+      "name": "680 ohm resistor",
+      "type": "Resistor",
+      "value": "680Ω 1/4W",
+      "quantity": 14,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "resistor-1k",
+      "name": "1k resistor",
+      "type": "Resistor",
+      "value": "1kΩ 1/4W",
+      "quantity": 10,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "Yageo CFR-25JB-52-1K.",
+      "links": []
+    },
+    {
+      "id": "resistor-4k7",
+      "name": "4.7k resistor",
+      "type": "Resistor",
+      "value": "4.7kΩ 1/4W",
+      "quantity": 10,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "resistor-47k",
+      "name": "47k resistor",
+      "type": "Resistor",
+      "value": "47kΩ 1/4W",
+      "quantity": 14,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "Used for R4 in place of the planned 68k.",
+      "links": []
+    },
+    {
+      "id": "capacitor-100nf-ceramic",
+      "name": "0.1uF ceramic capacitor",
+      "type": "Capacitor",
+      "value": "100nF 50V X7R, radial",
+      "quantity": 32,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "Vishay K104K15X7RF5TL2, Digi-Key BC1084CT-ND.",
+      "links": []
+    },
+    {
+      "id": "capacitor-470uf-electrolytic",
+      "name": "470uF electrolytic capacitor",
+      "type": "Capacitor",
+      "value": "470µF 10V+ electrolytic",
+      "quantity": 20,
+      "lowThreshold": 10,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "led-green",
+      "name": "Green LED",
+      "type": "LED",
+      "value": "Green, through-hole",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "led-yellow",
+      "name": "Yellow LED",
+      "type": "LED",
+      "value": "Yellow, through-hole",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "led-red",
+      "name": "Red LED",
+      "type": "LED",
+      "value": "Red, through-hole",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "fuse-ptc-500ma",
+      "name": "500mA resettable fuse",
+      "type": "Fuse",
+      "value": "PTC, ~500mA hold, through-hole",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "terminal-screw-2pos",
+      "name": "2-position screw terminal",
+      "type": "Connector",
+      "value": "2-pos screw terminal",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "rj12-breakout",
+      "name": "RJ12 breakout board",
+      "type": "Connector",
+      "value": "RJ12 6P6C female, 6-pin 0.1\" header",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Breadboard guide suggested Winford PBC6P6C.",
+      "links": []
+    },
+    {
+      "id": "header-male-1x6",
+      "name": "6-pin male header",
+      "type": "Connector",
+      "value": "1x6, 2.54 mm",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "header-male-1x2",
+      "name": "2-pin male header",
+      "type": "Connector",
+      "value": "1x2, 2.54 mm",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "jumper-shunt",
+      "name": "Jumper shunt",
+      "type": "Connector",
+      "value": "2.54 mm shunt",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "header-female-1x15",
+      "name": "15-pin female header",
+      "type": "Connector",
+      "value": "1x15, 2.54 mm",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Socket for the ESP32 DevKit; rows 25.4 mm apart.",
+      "links": []
+    },
+    {
+      "id": "perfboard-18x24",
+      "name": "Perfboard 18x24",
+      "type": "Prototyping",
+      "value": "18 columns x 24 rows",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "cable-6wire",
+      "name": "6-wire link cable",
+      "type": "Cable",
+      "value": "6 conductor, straight through",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "female-header-strip-8-pin",
+      "name": "Female header strip 8-pin",
+      "type": "Connector",
+      "value": "2.54mm pitch",
+      "quantity": 4,
+      "lowThreshold": 3,
+      "location": "",
+      "notes": "Sockets for TB6612FNG",
+      "links": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "mtc",
+      "name": "Malt Bee Turnout Controller",
+      "description": "MTC main board V1.0: ESP32 node that drives four MTC-2 child boards over IDC-10 ribbon (8 Tortoise channels).",
+      "parts": [
+        {
+          "componentId": "esp32-devkit-30pin",
+          "quantity": 1
+        },
+        {
+          "componentId": "resistor-10k",
+          "quantity": 9
+        },
+        {
+          "componentId": "resistor-330",
+          "quantity": 1
+        },
+        {
+          "componentId": "led-red-5mm",
+          "quantity": 1
+        },
+        {
+          "componentId": "terminal-2p-508",
+          "quantity": 2
+        },
+        {
+          "componentId": "fuse-1a",
+          "quantity": 1
+        },
+        {
+          "componentId": "diode-1n5822",
+          "quantity": 1
+        },
+        {
+          "componentId": "idc10-header",
+          "quantity": 4
+        },
+        {
+          "componentId": "standoff-m3-nylon",
+          "quantity": 4
+        },
+        {
+          "componentId": "buck-lm2596",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "mtc-2",
+      "name": "MTC-2 Controller Board",
+      "description": "Child board V1.0: one TB6612 driving two Tortoises through RJ12 jacks. Four per MTC main board.",
+      "parts": [
+        {
+          "componentId": "tb6612-module",
+          "quantity": 1
+        },
+        {
+          "componentId": "mosfet-2n7000",
+          "quantity": 2
+        },
+        {
+          "componentId": "resistor-10k",
+          "quantity": 2
+        },
+        {
+          "componentId": "cap-470uf",
+          "quantity": 1
+        },
+        {
+          "componentId": "cap-100nf",
+          "quantity": 1
+        },
+        {
+          "componentId": "rj12-jack-ra",
+          "quantity": 2
+        },
+        {
+          "componentId": "idc10-header",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "tortoise-harness",
+      "name": "Tortoise Harness",
+      "description": "One machine-to-board cable: RJ12 at the board, screw-terminal edge connector at the Tortoise.",
+      "parts": [
+        {
+          "componentId": "rj12-plug",
+          "quantity": 1
+        },
+        {
+          "componentId": "tortoise-edge-connector",
+          "quantity": 1
+        },
+        {
+          "componentId": "tortoise",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "loco2mqtt",
+      "name": "Loco2MQTT",
+      "description": "ESP32 bridge between the LocoNet bus and MQTT. Parts are the as-built two-perfboard LocoNet adapter.",
+      "parts": [
+        {
+          "componentId": "optocoupler-6n137",
+          "quantity": 1
+        },
+        {
+          "componentId": "socket-dip8",
+          "quantity": 1
+        },
+        {
+          "componentId": "transistor-2n3904",
+          "quantity": 2
+        },
+        {
+          "componentId": "resistor-470",
+          "quantity": 2
+        },
+        {
+          "componentId": "resistor-680",
+          "quantity": 1
+        },
+        {
+          "componentId": "resistor-1k",
+          "quantity": 2
+        },
+        {
+          "componentId": "resistor-4k7",
+          "quantity": 1
+        },
+        {
+          "componentId": "resistor-10k",
+          "quantity": 2
+        },
+        {
+          "componentId": "resistor-47k",
+          "quantity": 1
+        },
+        {
+          "componentId": "capacitor-100nf-ceramic",
+          "quantity": 1
+        },
+        {
+          "componentId": "capacitor-470uf-electrolytic",
+          "quantity": 1
+        },
+        {
+          "componentId": "led-green",
+          "quantity": 1
+        },
+        {
+          "componentId": "led-yellow",
+          "quantity": 1
+        },
+        {
+          "componentId": "led-red",
+          "quantity": 1
+        },
+        {
+          "componentId": "fuse-ptc-500ma",
+          "quantity": 1
+        },
+        {
+          "componentId": "terminal-screw-2pos",
+          "quantity": 1
+        },
+        {
+          "componentId": "rj12-breakout",
+          "quantity": 1
+        },
+        {
+          "componentId": "header-male-1x6",
+          "quantity": 2
+        },
+        {
+          "componentId": "header-male-1x2",
+          "quantity": 1
+        },
+        {
+          "componentId": "jumper-shunt",
+          "quantity": 1
+        },
+        {
+          "componentId": "header-female-1x15",
+          "quantity": 2
+        },
+        {
+          "componentId": "esp32-devkit-30pin",
+          "quantity": 1
+        },
+        {
+          "componentId": "perfboard-18x24",
+          "quantity": 2
+        },
+        {
+          "componentId": "cable-6wire",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}
