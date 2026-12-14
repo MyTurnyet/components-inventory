@@ -1,0 +1,54 @@
+:root {
+  --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #667085; --line: #e1e4e8;
+  --accent: #00797d; --accent-text: #fff; --warn-bg: #fff4e0; --warn: #9a5b00; --bad: #b42318; --good: #067647;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171a; --card: #1d2125; --text: #e8eaed; --muted: #9aa4b2; --line: #30363d;
+    --accent: #2bb3b8; --accent-text: #062b2d; --warn-bg: #3a2a08; --warn: #ffc266; --bad: #ff8a80; --good: #6ee7a8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+h1 { font-size: 1.4rem; margin: 0; }
+.mode { color: var(--muted); font-size: .85rem; flex: 1; }
+.row-actions { display: inline-flex; gap: 8px; align-items: center; }
+button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button.link-button { border: 0; background: none; color: var(--accent); padding: 2px 4px; }
+button.step { width: 28px; padding: 2px 0; font-weight: 700; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+input, textarea, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }
+.search input { width: 100%; margin-bottom: 12px; }
+.banner { background: var(--warn-bg); color: var(--warn); padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
+.slot-tabs, .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { border-radius: 999px; padding: 4px 12px; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+tr.low td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+tr.low .qty, tr.low .qty-input { color: var(--bad); font-weight: 700; }
+.qty-edit { display: inline-flex; gap: 4px; align-items: center; }
+.qty-input { width: 64px; text-align: center; }
+.muted { color: var(--muted); font-size: .85rem; }
+.links { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; }
+a { color: var(--accent); }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+.picker { display: inline-block; margin-bottom: 8px; font-weight: 600; }
+.project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.project-head p { margin: 0; flex-basis: 100%; color: var(--muted); }
+.bad { color: var(--bad); } .good { color: var(--good); }
+dialog.modal { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); padding: 18px; }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.field { display: grid; gap: 4px; margin-bottom: 10px; }
+.field span { font-size: .85rem; color: var(--muted); }
+dialog textarea { width: 100%; font-family: ui-monospace, monospace; font-size: .85rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.error { color: var(--bad); margin: 4px 0; min-height: 1.2em; }
+.preview { color: var(--muted); min-height: 1.4em; }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 8px; z-index: 10; }
+.toast.error { background: var(--bad); color: #fff; }

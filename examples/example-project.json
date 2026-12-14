@@ -1,0 +1,45 @@
+{
+  "project": {
+    "id": "temp-display",
+    "name": "Temperature Display",
+    "description": "Arduino Uno reads a DS18B20 sensor and shows the temperature on a 16x2 LCD."
+  },
+  "parts": [
+    {
+      "id": "arduino-uno-r3",
+      "name": "Arduino Uno R3",
+      "type": "Microcontroller",
+      "quantity": 1,
+      "links": [{ "label": "Arduino Store", "url": "https://store.arduino.cc/products/arduino-uno-rev3" }]
+    },
+    {
+      "id": "ds18b20",
+      "name": "DS18B20 temperature sensor",
+      "type": "Sensor",
+      "value": "Waterproof, 1-Wire",
+      "quantity": 1
+    },
+    {
+      "id": "resistor-4k7",
+      "name": "4.7kΩ resistor",
+      "type": "Resistor",
+      "value": "4.7kΩ 1/4W",
+      "quantity": 1,
+      "notes": "Pull-up for the DS18B20 data line"
+    },
+    {
+      "id": "lcd-16x2-i2c",
+      "name": "16x2 LCD with I2C backpack",
+      "type": "Display",
+      "quantity": 1
+    },
+    {
+      "id": "capacitor-100nf",
+      "name": "100nF ceramic capacitor",
+      "type": "Capacitor",
+      "value": "100nF 50V",
+      "quantity": 2,
+      "notes": "Decoupling"
+    }
+  ]
+}

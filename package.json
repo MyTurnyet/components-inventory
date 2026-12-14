@@ -1,0 +1,12 @@
+{
+  "name": "arduino-inventory",
+  "version": "1.0.0",
+  "description": "Track electronic components and the Arduino projects that use them.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/main.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
