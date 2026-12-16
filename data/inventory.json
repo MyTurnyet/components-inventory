@@ -16,8 +16,8 @@
       "name": "TB6612FNG dual H-bridge breakout",
       "type": "Motor Driver",
       "value": "VM max 15V",
-      "quantity": 1,
-      "lowThreshold": 1,
+      "quantity": 0,
+      "lowThreshold": 2,
       "location": "",
       "notes": "Headers ship loose. A damaged module can load its control input (2.25V seen on GPIO 13). Swap it if a Tortoise only half-throws. Don't hot-plug Tortoises.",
       "links": []
@@ -472,6 +472,83 @@
       "location": "",
       "notes": "Sockets for TB6612FNG",
       "links": []
+    },
+    {
+      "id": "rj45-jack-rjhse5080",
+      "name": "RJ45 8P8C right-angle PCB jack",
+      "type": "Connector",
+      "value": "Amphenol RJHSE-5080, unshielded, no magnetics, no LEDs",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Order exact part RJHSE-5080 (single-port). Antrader generic jack (Amazon B07CWJZSPC) under evaluation",
+      "links": []
+    },
+    {
+      "id": "resistor-220",
+      "name": "220 ohm resistor",
+      "type": "Resistor",
+      "value": "220Ω 1/4W",
+      "quantity": 25,
+      "lowThreshold": 4,
+      "location": "",
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": "switch-tactile-6mm",
+      "name": "6mm tactile switch",
+      "type": "Switch",
+      "value": "6x6mm, through-hole, momentary",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "On-board SETUP button",
+      "links": []
+    },
+    {
+      "id": "fuse-ptc-750ma",
+      "name": "750mA resettable fuse",
+      "type": "Fuse",
+      "value": "PTC, 0.75A hold, radial",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Check hold-current derating at enclosure temperature",
+      "links": []
+    },
+    {
+      "id": "tvs-p6ke6v8a",
+      "name": "P6KE6.8A TVS diode",
+      "type": "Diode",
+      "value": "Unidirectional, 5.8V standoff, axial",
+      "quantity": 0,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "Confirm clamping against datasheet before ordering",
+      "links": []
+    },
+    {
+      "id": "header-male-1x4",
+      "name": "4-pin male header",
+      "type": "Connector",
+      "value": "1x4, 2.54 mm",
+      "quantity": 4,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "I2C header",
+      "links": []
+    },
+    {
+      "id": "pushbutton-panel-momentary",
+      "name": "Panel momentary pushbutton",
+      "type": "Switch",
+      "value": "Momentary, normally open, panel mount",
+      "quantity": 12,
+      "lowThreshold": 0,
+      "location": "",
+      "notes": "One per turnout on the panel plate",
+      "links": []
     }
   ],
   "projects": [
@@ -680,6 +757,89 @@
         {
           "componentId": "terminal-2p-508",
           "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "maltbee-node-4ch",
+      "name": "MaltBee 4-Turnout Node",
+      "description": "ESP32 node boards, 4 turnouts each, RJ45 per turnout, 5V from a per-cluster LM2596. Quantities cover the 16-turnout yard: 4 boards, 1 buck module, and panel-side parts for 16 turnouts. Isolated 1-2 turnout spots are not included. Unpopulated-by-default parts (I2C 4.7k pull-ups, reserved-pair pads) are left out. Power LED uses led-yellow.",
+      "parts": [
+        {
+          "componentId": "esp32-devkit-30pin",
+          "quantity": 4
+        },
+        {
+          "componentId": "header-female-1x15",
+          "quantity": 8
+        },
+        {
+          "componentId": "rj45-jack-rjhse5080",
+          "quantity": 16
+        },
+        {
+          "componentId": "resistor-220",
+          "quantity": 40
+        },
+        {
+          "componentId": "resistor-1k",
+          "quantity": 20
+        },
+        {
+          "componentId": "resistor-10k",
+          "quantity": 16
+        },
+        {
+          "componentId": "led-yellow",
+          "quantity": 8
+        },
+        {
+          "componentId": "switch-tactile-6mm",
+          "quantity": 4
+        },
+        {
+          "componentId": "fuse-ptc-750ma",
+          "quantity": 4
+        },
+        {
+          "componentId": "tvs-p6ke6v8a",
+          "quantity": 4
+        },
+        {
+          "componentId": "cap-470uf",
+          "quantity": 4
+        },
+        {
+          "componentId": "capacitor-100nf-ceramic",
+          "quantity": 4
+        },
+        {
+          "componentId": "header-male-1x4",
+          "quantity": 4
+        },
+        {
+          "componentId": "standoff-m3-nylon",
+          "quantity": 16
+        },
+        {
+          "componentId": "pushbutton-panel-momentary",
+          "quantity": 16
+        },
+        {
+          "componentId": "led-red-5mm",
+          "quantity": 16
+        },
+        {
+          "componentId": "led-green",
+          "quantity": 20
+        },
+        {
+          "componentId": "buck-lm2596",
+          "quantity": 1
+        },
+        {
+          "componentId": "diode-1n5822",
+          "quantity": 4
         }
       ]
     }
