@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ImportParser } from '../js/domain/ImportParser.js';
 import { InventoryJson } from '../js/domain/InventoryJson.js';
 import { Inventory } from '../js/domain/Inventory.js';
+import { Project } from '../js/domain/Project.js';
 import { Parts } from '../testkit/Parts.js';
 
 const parts = new Parts();
@@ -22,19 +23,37 @@ test('leaves stock of parts you already own untouched', () => {
   assert.equal(result.component('res-10k').quantity, 100);
 });
 
-test('refuses a bundle containing a project that already exists', () => {
-  const importer = new ImportParser().parse(bundle(parts.inventory()));
-  assert.throws(() => importer.applyTo(parts.inventory()), /already exists/);
+test('a bundle containing an existing project updates it instead of failing', () => {
+  const edited = parts.inventory().withProject(parts.blink().withoutPart('led-red').withPart('res-10k', 7));
+  const result = new ImportParser().parse(bundle(edited)).applyTo(parts.inventory());
+  assert.equal(result.projects.length, 1);
+  assert.deepEqual(result.project('blink').parts.map((p) => [p.componentId, p.quantity]), [['res-10k', 7]]);
+  assert.equal(result.component('led-red').quantity, 3);
 });
 
-test('describes what a bundle would add', () => {
+test('a bundle can create some projects and update others in one go', () => {
+  const extra = new Project({ id: 'widget', name: 'Widget', parts: [{ componentId: 'led-red', quantity: 2 }] });
+  const incoming = parts.inventory().withProject(extra);
+  const result = new ImportParser().parse(bundle(incoming)).applyTo(parts.inventory());
+  assert.deepEqual(result.projects.map((p) => p.id), ['blink', 'widget']);
+});
+
+test('describes what a bundle would create and update', () => {
   const importer = new ImportParser().parse(bundle(parts.inventory()));
-  assert.match(importer.describe(new Inventory([parts.resistor()])), /1 project\(s\) \(Blink\): 1 new parts, 1 already/);
+  const lines = importer.describe(new Inventory([parts.resistor()])).split('\n');
+  assert.equal(lines[0], 'New project "Blink": 2 part(s).');
+  assert.equal(lines.at(-1), '1 new parts, 1 already in inventory.');
+});
+
+test('describes an update to an existing project in a bundle', () => {
+  const edited = parts.inventory().withProject(parts.blink().withoutPart('led-red'));
+  const text = new ImportParser().parse(bundle(edited)).describe(parts.inventory());
+  assert.match(text, /Updating "Blink": 0 added, 0 quantity changed, 1 removed\.\n− Red LED/);
 });
 
 test('still routes single-project documents to the project importer', () => {
   const single = '{"project":{"name":"X"},"parts":[{"name":"R","type":"Resistor"}]}';
-  assert.match(new ImportParser().parse(single).describe(new Inventory()), /^X: 1 parts/);
+  assert.match(new ImportParser().parse(single).describe(new Inventory()), /^New project "X": 1 part/);
 });
 
 test('a bundle that references an unknown part is rejected with a clear message', () => {

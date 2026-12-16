@@ -40,6 +40,10 @@ GitHub Pages can't write files, so editing only works through `npm start`. The p
 - **Add part** on the site, or edit `data/inventory.json` directly.
 - **Import project** takes a BOM converted to JSON. See [IMPORT_FORMAT.md](IMPORT_FORMAT.md): give that file to
   Claude along with your BOM and it will produce the JSON. Try [`examples/example-project.json`](examples/example-project.json).
+  Importing a project whose `id` already exists **updates** it: parts are added, quantities changed, and parts no longer
+  listed are removed from that project (they stay in your inventory). The dialog previews the changes first.
+- **New project / Edit project** on the By project tab, and **Edit** on a part to choose which projects use it.
+- **Merge** folds a duplicate part into the one you keep (stock is added, projects are re-pointed).
 
 ## Data format
 

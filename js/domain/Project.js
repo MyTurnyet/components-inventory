@@ -43,6 +43,10 @@ export class Project {
     return this.parts.map((existing) => (existing.componentId === part.componentId ? part : existing));
   }
 
+  syncedWith(incoming) {
+    return this.with({ name: incoming.name, description: incoming.description || this.description, parts: incoming.parts });
+  }
+
   withoutPart(componentId) {
     return this.with({ parts: this.parts.filter((part) => part.componentId !== componentId) });
   }

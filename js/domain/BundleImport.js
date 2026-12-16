@@ -1,30 +1,32 @@
 import { InventoryJson } from './InventoryJson.js';
+import { ProjectSync } from './ProjectSync.js';
 
 export class BundleImport {
   #incoming;
+  #sync;
 
-  constructor(text, json = new InventoryJson()) {
+  constructor(text, json = new InventoryJson(), sync = new ProjectSync()) {
     this.#incoming = json.parse(text);
+    this.#sync = sync;
   }
 
   newComponents(inventory) {
     return this.#incoming.components.filter((component) => !inventory.has(component.id));
   }
 
+  isUpdate(inventory) {
+    return this.#incoming.projects.some((project) => this.#sync.isUpdate(inventory, project));
+  }
+
   describe(inventory) {
-    const names = this.#incoming.projects.map((project) => project.name).join(', ');
+    const names = new Map(this.#incoming.components.map((component) => [component.id, component.name]));
+    const projects = this.#incoming.projects.map((project) => this.#sync.describe(inventory, project, names));
     const added = this.newComponents(inventory).length;
-    const existing = this.#incoming.components.length - added;
-    return `${this.#incoming.projects.length} project(s) (${names || 'none'}): ${added} new parts, ${existing} already in inventory.`;
+    return [...projects, `${added} new parts, ${this.#incoming.components.length - added} already in inventory.`].join('\n');
   }
 
   applyTo(inventory) {
-    this.#incoming.projects.forEach((project) => this.#requireNew(inventory, project));
     const withParts = this.newComponents(inventory).reduce((next, c) => next.withComponent(c), inventory);
-    return this.#incoming.projects.reduce((next, project) => next.withProject(project), withParts);
-  }
-
-  #requireNew(inventory, project) {
-    if (inventory.hasProject(project.id)) throw new Error(`Project "${project.id}" already exists`);
+    return this.#incoming.projects.reduce((next, project) => this.#sync.apply(next, project), withParts);
   }
 }

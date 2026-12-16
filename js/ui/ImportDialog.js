@@ -23,7 +23,7 @@ export class ImportDialog {
 
   #intro(inventory) {
     const copy = this.#h.el('button', { type: 'button', onClick: () => this.#clipboard.writeText(inventory.partList()) }, 'Copy my part IDs');
-    return this.#h.el('div', {}, this.#h.el('h2', {}, 'Import project'), this.#h.el('p', { className: 'muted' }, 'Paste JSON in the format described in IMPORT_FORMAT.md. Parts you already have are matched by id and keep their stock. Accepts one project or a full inventory with several projects.'), copy);
+    return this.#h.el('div', {}, this.#h.el('h2', {}, 'Import project'), this.#h.el('p', { className: 'muted' }, 'Paste JSON in the format described in IMPORT_FORMAT.md. Parts you already own keep their stock. Pasting a project that already exists updates it to match: new parts are added, quantities changed, and parts it no longer lists are removed from that project (they stay in your inventory).'), copy);
   }
 
   #footer(submit) {
@@ -33,12 +33,18 @@ export class ImportDialog {
 
   #preview(inventory, text, preview, submit) {
     try {
-      preview.textContent = this.#parser.parse(text).describe(inventory);
-      this.#state(preview, submit, false);
+      this.#show(this.#parser.parse(text), inventory, preview, submit);
     } catch (error) {
       preview.textContent = text.trim() ? error.message : '';
+      submit.textContent = 'Import';
       this.#state(preview, submit, true);
     }
+  }
+
+  #show(importer, inventory, preview, submit) {
+    preview.textContent = importer.describe(inventory);
+    submit.textContent = importer.isUpdate(inventory) ? 'Update project' : 'Import';
+    this.#state(preview, submit, false);
   }
 
   #state(preview, submit, failed) {

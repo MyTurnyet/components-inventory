@@ -1,13 +1,16 @@
 import { Component } from './Component.js';
 import { Project } from './Project.js';
+import { ProjectSync } from './ProjectSync.js';
 import { Slug } from './Slug.js';
 
 export class ProjectImport {
   #slug;
+  #sync;
   #data;
 
-  constructor(text, slug = new Slug()) {
+  constructor(text, slug = new Slug(), sync = new ProjectSync()) {
     this.#slug = slug;
+    this.#sync = sync;
     this.#data = this.#parse(text);
   }
 
@@ -62,21 +65,19 @@ export class ProjectImport {
     return this.components().filter((component) => !inventory.has(component.id));
   }
 
-  summary(inventory) {
-    const added = this.newComponents(inventory);
-    const total = this.components().length;
-    return { projectName: this.project().name, total, added: added.map((c) => c.name), existing: total - added.length };
+  isUpdate(inventory) {
+    return this.#sync.isUpdate(inventory, this.project());
   }
 
   describe(inventory) {
-    const s = this.summary(inventory);
-    return `${s.projectName}: ${s.total} parts — ${s.added.length} new (${s.added.join(', ') || 'none'}), ${s.existing} already in inventory.`;
+    const names = new Map(this.components().map((component) => [component.id, component.name]));
+    const added = this.newComponents(inventory).map((component) => component.name);
+    const parts = added.length ? `New parts (added with stock 0): ${added.join(', ')}` : '';
+    return [this.#sync.describe(inventory, this.project(), names), parts].filter(Boolean).join('\n');
   }
 
   applyTo(inventory) {
-    const project = this.project();
-    if (inventory.hasProject(project.id)) throw new Error(`Project "${project.id}" already exists`);
     const withParts = this.newComponents(inventory).reduce((next, c) => next.withComponent(c), inventory);
-    return withParts.withProject(project);
+    return this.#sync.apply(withParts, this.project());
   }
 }

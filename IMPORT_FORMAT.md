@@ -101,7 +101,23 @@ If the single-project format would do, prefer it. It's harder to get wrong.
 
 ## What the import does
 
+**New project** (its `id` isn't in the inventory yet):
 - Creates the project with the given parts and quantities.
 - Adds each part that isn't in the inventory yet, with stock **0**.
 - Leaves parts you already have untouched, including their stock, links, and notes.
-- Refuses (and changes nothing) if a project with the same `id` already exists, or the JSON is invalid.
+
+**Existing project** (same `id`): re-importing **updates the project to match the JSON**.
+- Parts in the JSON that the project doesn't have are **added**.
+- Parts whose `quantity` differs get the **new quantity**.
+- Parts the project has but the JSON no longer lists are **removed from that project**.
+- The description is updated if the JSON has one (otherwise it is kept), and the name follows the JSON.
+- Removed parts are only detached from the project. They stay in your inventory with their stock.
+- Stock, location, notes and links of parts you already own are never changed by an import.
+
+The Import dialog previews every change first (`+` added, `~` quantity changed, `−` removed), and its
+button reads **Update project** when it matched an existing one. Nothing is saved until you click it.
+
+To re-import a revised BOM, give Claude the **same project `id`** and the full, current parts list
+(not just the changes), because anything missing from the list is removed from the project.
+
+Invalid JSON, or a bundle that references an unknown part, changes nothing.
